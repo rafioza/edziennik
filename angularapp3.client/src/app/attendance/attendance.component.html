@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-evenly vw-100">
+<div>
+    <table class="table">
+        <thead >
+            <tr><th>Data</th><th>frekwencja</th><th>u</th><th>nu</th><th>sp</th><th>zw</th></tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let a of attendance">
+                <td class=" justify-content-center align-items-center">{{a.date.substring(0,10)}}</td>
+                <td >
+                    <div class="d-flex">
+                        <a href="viewAttendance/{{t.id}}" class="ob" *ngFor="let t of a.attendances">
+                            {{names[t.type]}}
+                        </a>
+                    </div>
+                    
+                </td>
+                <td >{{a.excusedCount}}</td>
+                <td>{{a.absentCount}}</td>
+                <td>{{a.lateCount}}</td>
+                <td>{{a.exemptCount}}</td>
+            </tr>
+            <tr><td colspan="2">razem:</td>
+            <td>{{ totalExcused }}</td>
+            <td>{{ totalAbsent }}</td>
+            <td>{{ totalLate }}</td>
+            <td>{{ totalExempt }}</td>
+
+
+        </tr>
+        </tbody>
+    </table>
+
+    <form *ngIf="isteacher" (submit)="SubmitStudent(ViewStudentId)">
+        <select name="classes" id="classes" (change)="check()" [(ngModel)]="ViewClassId">
+            <option value="">Klasy</option>
+            <option *ngFor="let class of classes" value="{{class.id}}" >{{class.name}}</option>
+        </select>
+        <select *ngIf="ClassSelected" name="students" id="students"  [(ngModel)]="ViewStudentId">
+            <option value="">Uczniowie</option>
+            <option *ngFor="let student of StudentsOfClass" value="{{student.id}}">{{student.name}} {{student.surname}}</option>
+        </select>
+        <button type="submit">pokaż frekwencje</button>
+    </form>
+</div>
+    
+<div *ngIf="isteacher">
+    <form (submit)="SendAttendance()">
+        <table *ngIf="ClassSelected2" class="table">
+            <thead >
+                <tr><th>Uczeń</th><th>o</th><th>u</th><th>nu</th><th>sp</th><th>zw</th></tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let student of StudentsOfClass2">
+                    <td>{{student.name}} {{student.surname}}</td>
+                    <td><input type="radio" name="frekwencja{{student.id}}" [(ngModel)]="student.attendance" value="0" checked></td>
+                    <td><input type="radio" name="frekwencja{{student.id}}" [(ngModel)]="student.attendance" value="1"></td>
+                    <td><input type="radio" name="frekwencja{{student.id}}" [(ngModel)]="student.attendance" value="2"></td>
+                    <td><input type="radio" name="frekwencja{{student.id}}" [(ngModel)]="student.attendance" value="3"></td>
+                    <td><input type="radio" name="frekwencja{{student.id}}" [(ngModel)]="student.attendance" value="4"></td>
+                </tr>
+            </tbody>
+        </table>
+        <select name="class" id="class" (change)="SelectClass()" [(ngModel)]="ViewClassStudents">
+            <option value="">Klasy</option>
+            <option *ngFor="let class of classes" value="{{class.id}}" >{{class.name}}</option>
+        </select>
+        <select name="subject" id="subject" [(ngModel)]="AttendanceSubject">
+            <option *ngFor="let subject of subjects" value="{{subject.id}}">{{subject.name}}</option>
+        </select>
+        <button type="submit">Dodaj frekwencje</button>
+    </form>
+</div>
+</div>

@@ -1,0 +1,30 @@
+<div class="d-flex flex-column justify-content-center align-items-center">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Ocena</th>
+                <td>{{ grade.mark }}</td>
+            </tr>
+            <tr>
+                <th>Waga</th>
+                <td>{{ grade.weight }}</td>
+            </tr>
+            <tr>
+                <th>Przedmiot</th>
+                <td>{{ gradeSubject.name }}</td>
+            </tr>
+            <tr>
+                <th>
+                    data
+                </th>
+                <td>{{grade.date.substring(0,10)}}</td>
+            </tr>
+            <tr>
+                <th>Opis</th>
+                <td>{{ grade.description }}</td>
+            </tr>
+        </tbody>
+    
+    </table>
+    <a href="oceny" class="p-3 rounded-3 mt-3 bg-secondary-subtle text-black text-decoration-none">Wróć</a>
+</div>

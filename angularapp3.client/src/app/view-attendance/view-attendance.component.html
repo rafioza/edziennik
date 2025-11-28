@@ -1,0 +1,19 @@
+<div class="d-flex flex-column justify-content-center align-items-center">
+    <table class="table">
+    <tbody>
+        <tr>
+            <td><b>Data</b></td>
+            <td>{{attendance.date.substring(0, 10)}}</td>
+        </tr>
+        <tr>
+            <td><b>Przedmiot</b></td>
+            <td>{{attendance.subject}}</td>
+        </tr>
+        <tr>
+            <td><b>Rodzaj</b></td>
+            <td>{{names[attendance.type]}}</td>
+        </tr>
+    </tbody>
+    </table>
+    <a href="obecnosci" class="p-3 rounded-3 mt-2 bg-secondary-subtle text-black text-decoration-none">Wróć</a>
+</div>

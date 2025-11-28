@@ -1,0 +1,16 @@
+.isBold {
+    font-weight: bold;
+    background-color: rgb(255, 255, 190);
+}
+
+td {
+    background-color: transparent;
+}
+
+tr:hover {
+    background-color: rgb(199, 199, 199);
+}
+
+tr.isBold:hover {
+    background-color: rgb(222, 221, 166);
+}

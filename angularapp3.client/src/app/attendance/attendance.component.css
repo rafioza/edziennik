@@ -1,0 +1,12 @@
+.ob {
+    height: 24px;
+    width: 24px;
+    color: white;
+    font-size: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 5px;
+    background-color: rgb(61, 160, 61);
+    border-radius: 8px;
+}

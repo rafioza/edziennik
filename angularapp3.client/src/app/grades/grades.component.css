@@ -1,0 +1,10 @@
+.ocena {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px;
+    background-color: rgb(61, 160, 61);
+    border-radius: 8px;
+}

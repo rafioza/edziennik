@@ -1,0 +1,6 @@
+<h2 *ngIf="CanAddGrades()" class="text-center text-uppercase">Plan lekcji</h2>
+<h2 *ngIf="!CanAddGrades()" class="text-center text-uppercase">Plan lekcji dla {{schedule[0].className}}</h2>
+
+<div>
+    <div id="calendar" style="width: 90vw; height: 550px"></div>
+</div>

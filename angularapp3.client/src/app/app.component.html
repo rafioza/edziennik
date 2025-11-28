@@ -1,0 +1,41 @@
+﻿<!-- <h1 id="tableLabel">Weather forecast</h1>
+
+<p>This component demonstrates fetching data from the server.</p>
+
+<p *ngIf="!users"><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationangular">https://aka.ms/jspsintegrationangular</a> for more details.</em></p>
+
+ -->
+    
+    <div class="min-vh-100 d-flex flex-column">
+        <nav class="nav">
+         <a href="homepage/"><h1>E-dziennik</h1></a>
+        <ul *ngIf="isLoggedIn()">
+            <a href="./oceny">
+                <li>oceny</li>
+            </a>
+            <a href="./wiadomosci">
+                <li *ngIf="unreadMessages > 0"><b>wiadomości ({{unreadMessages}})</b></li>
+                <li *ngIf="unreadMessages == 0">wiadomości</li>
+            </a>
+            <a href="./planLekcji">
+                <li>plan lekcji</li>
+            </a>
+            <a href="./terminarz">
+                <li>terminarz</li>
+            </a>
+            <a href="./obecnosci">
+                <li>frekwencja</li>
+            </a>
+            <a href="" (click)="logout()">
+                <li><b>wyloguj</b></li>
+            </a>
+        </ul>
+    </nav>
+    <!-- <app-nav ></app-nav> -->
+    <main class="main h-100 flex-fill">
+        <router-outlet></router-outlet>
+    </main>
+    <footer class="footer ">
+        <p>kontakt: tel.123 456 789</p>
+    </footer>
+    </div>

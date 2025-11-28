@@ -1,0 +1,13 @@
+<nav class="navbar d-flex justify-content-around">
+  <button (click)="PreviousMonth()" class="button is-rounded prev">
+    back
+   </button>
+  <button (click)="GoToToday()" class="button is-rounded today">Today</button>
+  <button (click)="NextMonth()" class="button is-rounded next">
+    next
+  </button>
+</nav>
+<div>
+    <h2 class="text-center" id="month">Styczeń</h2>
+    <div id="calendar" style="width: 90vw; height: 800px"></div>
+</div>

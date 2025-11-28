@@ -1,0 +1,91 @@
+<div class="d-flex justify-content-center align-items-center vw-100">
+<table *ngIf="!CanAddGrades()" class="m-5 table w-50">
+    <thead>
+        <tr>
+            <th scope="col">Przedmiot</th>
+            <th scope="col">Oceny</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let data of subjectGrades">
+        <td>{{ data.subjectName }}</td>
+        <td>
+            <div class="d-flex">
+                <a *ngFor="let grade of data.grades" href="viewGrade/{{ grade.id }}">
+                    <div class="ocena text-white fw-bold">
+                        {{ grade.mark }}
+                    </div>
+                </a>
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<form *ngIf="CanAddGrades()" (submit)="SubmitAddGrade()" class="d-flex flex-column">
+    <select name="Subject" id="Subject" [(ngModel)]="Subject" required>
+        <option *ngFor="let data of subjects" value="{{data.id}}">{{data.name}}</option>
+    </select>
+    <select name="Student" id="Student"  [(ngModel)]="Student" required>
+        <option *ngFor="let student of students" value="{{student.id}}">{{student.name}} {{student.surname}}</option>
+    </select>
+    <input type="number" name="Grade" id="Grade" placeholder="ocena" max="6" min="0" [(ngModel)]="Grade" required>
+    <input type="number" name="Weight" id="Weight" placeholder="waga" min="0" [(ngModel)]="Weight" required>
+    <input type="text" placeholder="opis" name="description" id="description" [(ngModel)]="Description" required>
+    <button type="submit">Dodaj ocene</button>
+</form>
+<div *ngIf="CanAddGrades()" class="d-flex flex-column m-5 justify-content-center align-items-center  ">
+    
+
+    <table *ngIf="GradesLoaded" class="m-2 table ">
+        <thead>
+            <tr>
+                <th>Uczeń</th>
+                <th>Oceny</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of classGrades">
+                <td>{{ data.studentName }} {{data.studentSurname}}</td>
+                <td >
+                    <div class="d-flex">
+                        <div *ngFor="let grade of data.grades" class="ocena text-white fw-bold">
+                            {{ grade.mark }}
+                        </div>
+                    </div>
+                    
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <form (submit)="UpdateClassGrades()" class="d-flex flex-column m-2">
+        <select name="ViewSubject" id="ViewSubject" [(ngModel)]="ViewSubject">
+            <option *ngFor="let s of subjects" value="{{s.id}}"  >{{s.name}}</option>
+        </select>
+        <select name="ViewClass" id="ViewClass" [(ngModel)]="ViewClass">
+            <option *ngFor="let class of classes" value="{{class.id}}"  >{{class.name}}</option>
+        </select>
+            <button type="submit">pokaż oceny</button>
+    </form>
+</div>
+
+
+
+</div>
+
+
+<!-- <p-table [columns]="cols" [value]="products" [tableStyle]="{ 'min-width': '50rem' }">
+    <ng-template #header let-columns>
+        <tr>
+            <th *ngFor="let col of columns">
+                {{ col.header }}
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-rowData let-columns="columns">
+        <tr>
+            <td *ngFor="let col of columns">
+                {{ rowData[col.field] }}
+            </td>
+        </tr>
+    </ng-template>
+</p-table> -->

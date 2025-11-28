@@ -1,0 +1,22 @@
+<div class="d-flex justify-content-center align-items-center">
+<table class="m-4 table">
+    <thead>
+        <tr><th>Nadawca</th><th>Tytuł</th></tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let message of messages" [class.isBold]="!message.read">
+            <td ><a href="ViewMessage/{{message.id}}">{{message.sender}}</a></td>
+            <td><a href="ViewMessage/{{message.id}}">{{message.title}}</a></td>
+        </tr>
+    </tbody>
+</table>
+<form (submit)="SubmitSendMessage()" class="d-flex flex-column m-4">
+    <select name="User" id="User"  [(ngModel)]="odbiorca" required>
+        <option *ngFor="let user of users" value="{{user.id}}">{{user.login}}</option>
+    </select>
+    <input name="Title" id="Title" placeholder="tytuł" [(ngModel)]="Title"  required>
+    <textarea type="Text" name="Content" id="Content" placeholder="treść" [(ngModel)]="Content" required></textarea>
+    
+    <button type="submit">Wyślij wiadomość</button>
+</form>
+</div>
